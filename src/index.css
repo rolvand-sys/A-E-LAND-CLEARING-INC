@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --cv-primary: #D90606;
+  --cv-primary-dark: #B00404;
+  --cv-primary-ink: #C40505;
+  --cv-sage: #A1A1AA;
+  --cv-earth: #D90606;
+  --cv-earth-dark: #181818;
+  --cv-earth-soft: #FEE2E2;
+  --cv-accent: #F00606;
+  --cv-dark-surface: #181818;
+  --cv-dark-card: #242424;
+  --cv-light-green: #E4E4E7;
+}
+
+@theme {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F4F5;
+    color: #181818;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Industrial black, charcoal & crimson band derived from the A&E Land Clearing palette (#181818, #313131, #F00606) */
+.wood-grain-band {
+  background-color: var(--cv-dark-surface);
+  background-image:
+    radial-gradient(ellipse at 14% 0%, rgba(240, 6, 6, 0.14), transparent 50%),
+    radial-gradient(ellipse at 86% 100%, rgba(49, 49, 49, 0.72), transparent 58%),
+    radial-gradient(ellipse at 50% 10%, rgba(49, 49, 49, 0.45), transparent 52%);
+}
+
+/* Print Stylesheet — Ensures Contractor Proposal Prints Cleanly on Letter Paper */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #proposal-print-root,
+  #proposal-print-root * {
+    visibility: visible;
+  }
+
+  #proposal-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #ffffff !important;
+  }
+}
